@@ -5,7 +5,8 @@ AR := ar rcs
 RANLIB := ranlib
 
 LIB := libstrata.a
-OBJECTS :=
+OBJECTS := \
+	log.o
 
 .PHONY: all clean
 all: $(LIB)

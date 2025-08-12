@@ -5,7 +5,8 @@ LDLIBS := -lstrata
 OUTPUT_OPTION = -MMD -MP -o $@
 
 LIB = ../src/libstrata.a
-TESTS :=
+TESTS := \
+	log
 
 .PHONY: all clean check
 all: $(TESTS)
