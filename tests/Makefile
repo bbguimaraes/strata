@@ -7,6 +7,7 @@ OUTPUT_OPTION = -MMD -MP -o $@
 LIB = ../src/libstrata.a
 TESTS := \
 	log \
+	path \
 	string
 
 .PHONY: all clean check

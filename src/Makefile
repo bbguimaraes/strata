@@ -10,6 +10,13 @@ OBJECTS := \
 	string.o \
 	util.o
 
+OS := posix
+
+ifeq ($(OS),posix)
+OBJECTS += \
+	os/posix/path.o
+endif
+
 .PHONY: all clean
 all: $(LIB)
 $(LIB): $(OBJECTS)
