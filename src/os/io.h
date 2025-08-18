@@ -25,6 +25,15 @@ bool file_write(int fd, const char *buffer, size_t *n);
  */
 bool file_write_all(int fd, const char *buffer, size_t n);
 
+/**
+  * Polls the list of file descriptors for input events.
+  *
+  * See POSIX \c poll(2) for details.  Returns a pointer to the first descriptor
+  * in \p fds which receives a \c POLL_IN event, or \c NULL in case of errors
+  * (including \c POLL_HUP, \c POLL_ERR, etc.).
+  */
+const int *file_poll(int n, const int fds[static n]);
+
 /** Data used to get/set the process signal mask. */
 struct strata_signal_mask;
 
