@@ -22,4 +22,7 @@ bool socket_destroy(const char *path, int fd);
   */
 int socket_accept(const char *path, int fd);
 
+/** Connect to the server Unix socket at \p path (see POSIX \c connect(2)). */
+int socket_connect(const char *path);
+
 #endif
