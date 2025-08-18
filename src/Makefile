@@ -14,6 +14,7 @@ OS := posix
 
 ifeq ($(OS),posix)
 OBJECTS += \
+	os/posix/io.o \
 	os/posix/path.o
 endif
 
