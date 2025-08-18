@@ -10,12 +10,24 @@ OBJECTS := \
 	string.o \
 	util.o
 
-OS := posix
+OS := linux
 
-ifeq ($(OS),posix)
+ifeq ($(OS),linux)
+POSIX = 1
+endif
+
+ifeq ($(POSIX),1)
+CPPFLAGS += \
+	-D _POSIX_C_SOURCE \
+	-D STRATA_IS_POSIX
 OBJECTS += \
 	os/posix/io.o \
 	os/posix/path.o
+endif
+
+ifeq ($(OS),linux)
+OBJECTS += \
+	os/linux/io.o
 endif
 
 .PHONY: all clean

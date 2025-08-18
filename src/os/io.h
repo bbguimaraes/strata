@@ -25,4 +25,26 @@ bool file_write(int fd, const char *buffer, size_t *n);
  */
 bool file_write_all(int fd, const char *buffer, size_t n);
 
+/** Data used to get/set the process signal mask. */
+struct strata_signal_mask;
+
+/**
+  * Creates a file descriptor which receives signal notifications.
+  *
+  * See the Linux \c signalfd(2) system call for details.  The variable
+  * arguments are the set of signals affected, which will be blocked (see \c
+  * sigprocmask) after the file descriptor is created.
+  *
+  * If \p m is not null, the previous signal mask is written to it (\see
+  * signal_restore_mask).
+  */
+int signal_fd(int fd, struct strata_signal_mask *m, ...);
+
+/** Sets the process signal mask according to \p m. */
+bool signal_restore_mask(struct strata_signal_mask *m);
+
+#ifdef STRATA_IS_POSIX
+    #include "io_posix.h"
+#endif // STRATA_IS_POSIX
+
 #endif

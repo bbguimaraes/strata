@@ -3,4 +3,7 @@
 
 #define STRATA_MAX_PATH (4096u)
 
+#define STRATA_SIGINT 2
+#define STRATA_SIGNALFD_MSG_SIZE 128
+
 #endif
