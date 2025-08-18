@@ -22,7 +22,8 @@ CPPFLAGS += \
 	-D STRATA_IS_POSIX
 OBJECTS += \
 	os/posix/io.o \
-	os/posix/path.o
+	os/posix/path.o \
+	os/posix/socket.o
 endif
 
 ifeq ($(OS),linux)
