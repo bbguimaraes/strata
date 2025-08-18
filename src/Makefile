@@ -6,7 +6,8 @@ RANLIB := ranlib
 
 LIB := libstrata.a
 OBJECTS := \
-	log.o
+	log.o \
+	util.o
 
 .PHONY: all clean
 all: $(LIB)

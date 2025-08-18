@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include <strata/log.h>
+#include <strata/util.h>
 
 #define RUN(x) run(#x, (x))
 #define LOC() \
@@ -66,9 +67,9 @@ static inline bool check_file(
         return false;
     }
     assert(fseek(f, 0, SEEK_SET) >= 0);
-    char *text = malloc((size_t)log_len);
+    char *text = strata_malloc((size_t)log_len);
     if(!text)
-        return LOG_ERRNO("malloc", 0), false;
+        return false;
     fread(text, 1, (size_t)log_len, f);
     assert(!ferror(f));
     size_t check_len = len ? len : strlen(s);
