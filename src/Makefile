@@ -12,6 +12,7 @@ OBJECTS := \
 
 OS := linux
 USE_LUA := 1
+USE_LIBNOTIFY := 1
 
 ifeq ($(OS),linux)
 POSIX = 1
@@ -37,6 +38,14 @@ ifeq ($(USE_LUA),1)
 OBJECTS += lua.o
 CPPFLAGS += $(shell pkg-config --cflags lua)
 LDLIBS += $(shell pkg-config --libs lua)
+endif
+
+ifeq ($(USE_LIBNOTIFY),0)
+OBJECTS += os/notify.o
+else
+CPPFLAGS += $(shell pkg-config --cflags libnotify)
+LDLIBS += $(shell pkg-config --libs libnotify)
+OBJECTS += os/notify_libnotify.o
 endif
 
 .PHONY: all clean
