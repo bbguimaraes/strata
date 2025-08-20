@@ -11,6 +11,7 @@ OBJECTS := \
 	util.o
 
 OS := linux
+USE_LUA := 1
 
 ifeq ($(OS),linux)
 POSIX = 1
@@ -29,6 +30,12 @@ endif
 ifeq ($(OS),linux)
 OBJECTS += \
 	os/linux/io.o
+endif
+
+ifeq ($(USE_LUA),1)
+OBJECTS += lua.o
+CPPFLAGS += $(shell pkg-config --cflags lua)
+LDLIBS += $(shell pkg-config --libs lua)
 endif
 
 .PHONY: all clean
