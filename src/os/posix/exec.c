@@ -10,6 +10,8 @@
 #include "../../buffer.h"
 #include "../../log.h"
 
+#include "../io.h"
+
 static bool wait_for_pid(pid_t pid) {
     int status;
     if(waitpid(pid, &status, 0) == -1) {
@@ -31,11 +33,6 @@ static bool wait_for_pid(pid_t pid) {
     return false;
 }
 
-static bool fd_close(int fd) {
-    return close(fd) != -1
-        || (LOG_ERRNO("close(%d)", fd), false);
-}
-
 static bool fd_dup2(int fd, int dst) {
     return dup2(fd, dst) != -1
         || (LOG_ERRNO("dup2(%d, %d)", fd, dst), false);
@@ -43,7 +40,7 @@ static bool fd_dup2(int fd, int dst) {
 
 static ssize_t buffer_read(int fd, struct buffer *b) {
     if(b->n == b->cap)
-        buffer_reserve(b, b->cap << 1);
+        buffer_reserve(b, (b->cap ? b->cap : 1) << 1);
     const size_t n = (size_t)(b->cap - b->n);
     const ssize_t r = read(fd, (char*)b->p + b->n, n);
     if(r == -1)
@@ -76,8 +73,8 @@ static bool setup_bidirectional_pipe(int *r0, int *w0, int *r1, int *w1) {
         return false;
     int tmp_r1, tmp_w1;
     if(!setup_pipe(&tmp_r1, &tmp_w1)) {
-        fd_close(tmp_r0);
-        fd_close(tmp_w0);
+        file_close(tmp_r0);
+        file_close(tmp_w0);
         return false;
     }
     *r0 = tmp_r0, *w0 = tmp_w0;
@@ -111,14 +108,14 @@ static bool exec_with_pipes(
     if(p) {
         *pid = p;
         bool ret = true;
-        ret = fd_close(parent_r) && ret;
-        ret = fd_close(child_w) && ret;
+        ret = file_close(parent_r) && ret;
+        ret = file_close(child_w) && ret;
         ret = wait_for_pid(p) && ret;
         return ret;
     } else {
         if(!(
-            fd_close(parent_w)
-            && fd_close(child_r)
+            file_close(parent_w)
+            && file_close(child_r)
             && fd_dup2(parent_r, 0)
             && fd_dup2(child_w, 1)
         ))
@@ -139,8 +136,12 @@ bool exec_filter(
         return false;
     struct pollfd v[] = {
         {.events = POLLIN, .fd = r},
-        {.events = POLLOUT, .fd = w},
+        {0},
     };
+    if(input.p)
+        v[1] = (struct pollfd){.events = POLLOUT, .fd = w};
+    else if(!file_close(w))
+        return false;
     bool ret = false;
     for(nfds_t n = ARRAY_SIZE(v); n;) {
         int n_events = poll(v, n, -1);
@@ -166,7 +167,7 @@ bool exec_filter(
                 case -1:
                     goto err;
                 case 0:
-                    if(!fd_close(r))
+                    if(!file_close(r))
                         goto err;
                     v[0] = v[--n];
                     break;
@@ -176,7 +177,7 @@ bool exec_filter(
                     goto err;
                 if(input.n)
                     continue;
-                if(!fd_close(w))
+                if(!file_close(w))
                     goto err;
                 --n;
             }
@@ -185,9 +186,9 @@ bool exec_filter(
     ret = true;
 err:
     if(v[0].events)
-        ret = fd_close(v[0].fd) && ret;
+        ret = file_close(v[0].fd) && ret;
     if(v[1].events)
-        ret = fd_close(v[1].fd) && ret;
+        ret = file_close(v[1].fd) && ret;
     ret = wait_for_pid(pid) && ret;
     return ret;
 }

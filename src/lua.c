@@ -1,8 +1,11 @@
 #include "lua.h"
 
+#include <stdlib.h>
+
 #include <lua.h>
 #include <lauxlib.h>
 
+#include "buffer.h"
 #include "log.h"
 
 #include "os/exec.h"
@@ -38,6 +41,21 @@ int lua_exec(lua_State *L) {
     if(!exec(*v, v))
         return luaL_error(L, __func__);
     return 0;
+}
+
+int lua_exec_filter(lua_State *L) {
+    const int n = lua_gettop(L) - 1;
+    struct buffer input, output = {0};
+    input.p = (char*)luaL_checklstring(L, 1, &input.n);
+    const char **const v = STRATA_ALLOCA((size_t)(n + 1) * sizeof(*v));
+    for(int i = 0; i != n; ++i)
+        v[i] = luaL_checkstring(L, i + 2);
+    v[n] = NULL;
+    if(!exec_filter(*v, v, input, &output))
+        return luaL_error(L, __func__);
+    lua_pushlstring(L, output.p, output.n);
+    free(output.p);
+    return 1;
 }
 
 int lua_notification_send(lua_State *L) {

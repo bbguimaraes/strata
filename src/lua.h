@@ -20,6 +20,13 @@ bool lua_exec_file(lua_State *L, const char *path);
   */
 int lua_exec(lua_State *L);
 
+/**
+  * Lua function to execute a filter command.
+  * \see lua_exec and \see exec_filter.  Similar to \c lua_exec but takes the
+  * input as an extra first parameter (can be \c nil) and returns the output.
+  */
+int lua_exec_filter(lua_State *L);
+
 /** \see notification_send. */
 int lua_notification_send(lua_State *L);
 
