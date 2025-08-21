@@ -7,6 +7,9 @@
 
 #include "log.h"
 
+#define MIN(x, y) ((y) < (x) ? (y) : (x))
+#define MAX(x, y) ((y) > (x) ? (y) : (x))
+
 /** Number of elements in array. */
 #define ARRAY_SIZE(x) (sizeof(x) / sizeof(*x))
 /** Pointer to the location after the last element of an array. */
