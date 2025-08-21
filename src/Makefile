@@ -22,6 +22,7 @@ CPPFLAGS += \
 	-D _POSIX_C_SOURCE \
 	-D STRATA_IS_POSIX
 OBJECTS += \
+	os/posix/exec.o \
 	os/posix/io.o \
 	os/posix/path.o \
 	os/posix/socket.o
