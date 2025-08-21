@@ -14,4 +14,10 @@ bool lua_exec_str(lua_State *L, const char *src);
 /** Executes the Lua code in file \p path with \ref lua_msgh as the handler. */
 bool lua_exec_file(lua_State *L, const char *path);
 
+/**
+  * Lua function to \ref exec a command.
+  * The arguments are passed as \c argv, with the first argument as \c file.
+  */
+int lua_exec(lua_State *L);
+
 #endif
