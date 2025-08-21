@@ -1,11 +1,12 @@
 CPPFLAGS := -I include
-CFLAGS := -std=c17 -O2 -g3 -Wall -Wextra -Wpedantic -Wconversion
+CFLAGS := -std=c23 -O2 -g3 -Wall -Wextra -Wpedantic -Wconversion
 LDFLAGS := -L ../src
 LDLIBS := -lstrata
 OUTPUT_OPTION = -MMD -MP -o $@
 
 LIB = ../src/libstrata.a
 TESTS := \
+	bit \
 	log \
 	path \
 	string

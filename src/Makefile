@@ -1,4 +1,4 @@
-CFLAGS := -std=c17 -O2 -g3 -Wall -Wextra -Wpedantic -Wconversion
+CFLAGS := -std=c23 -O2 -g3 -Wall -Wextra -Wpedantic -Wconversion
 OUTPUT_OPTION = -MMD -MP -o $@
 
 AR := ar rcs
@@ -6,6 +6,7 @@ RANLIB := ranlib
 
 LIB := libstrata.a
 OBJECTS := \
+	bit.o \
 	log.o \
 	string.o \
 	util.o
