@@ -7,6 +7,7 @@
 
 #include "os/exec.h"
 #include "os/mem.h"
+#include "os/notify.h"
 
 int lua_msgh(lua_State *L) {
     luaL_traceback(L, L, lua_tostring(L, 1), 0);
@@ -37,4 +38,27 @@ int lua_exec(lua_State *L) {
     if(!exec(*v, v))
         return luaL_error(L, __func__);
     return 0;
+}
+
+int lua_notification_send(lua_State *L) {
+    const bool has_value = lua_isinteger(L, 3);
+    const int value = has_value ? (int)lua_tointeger(L, 3) : 0;
+    const notification_id id = notification_send(
+        lua_tostring(L, 1), lua_tostring(L, 2),
+        has_value ? &value : NULL);
+    if(id == -1)
+        return luaL_error(L, "%s", __func__);
+    lua_pushinteger(L, id);
+    return 1;
+}
+
+int lua_notification_update(lua_State *L) {
+    const bool has_value = lua_isinteger(L, 4);
+    const int value = has_value ? (int)lua_tointeger(L, 4) : 0;
+    return notification_update(
+        (notification_id)lua_tointeger(L, 1),
+        lua_tostring(L, 2),
+        lua_tostring(L, 3),
+        has_value ? &value : NULL
+    ) ? 0 : luaL_error(L, "%s", __func__);
 }

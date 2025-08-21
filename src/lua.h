@@ -20,4 +20,10 @@ bool lua_exec_file(lua_State *L, const char *path);
   */
 int lua_exec(lua_State *L);
 
+/** \see notification_send. */
+int lua_notification_send(lua_State *L);
+
+/** \see notification_update. */
+int lua_notification_update(lua_State *L);
+
 #endif
