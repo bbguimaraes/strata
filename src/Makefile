@@ -7,6 +7,7 @@ RANLIB := ranlib
 LIB := libstrata.a
 OBJECTS := \
 	bit.o \
+	buffer.o \
 	log.o \
 	string.o \
 	util.o

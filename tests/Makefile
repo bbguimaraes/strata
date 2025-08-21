@@ -7,6 +7,7 @@ OUTPUT_OPTION = -MMD -MP -o $@
 LIB = ../src/libstrata.a
 TESTS := \
 	bit \
+	buffer \
 	log \
 	path \
 	string
